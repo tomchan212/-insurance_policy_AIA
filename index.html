@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>「愛伴航2」保單解讀與分析館 | 客戶教育與風險透明網頁</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Header & Search & Progress Bar -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-area">
+        <span class="logo-icon">🛡️</span>
+        <div class="logo-text">
+          <h1>保單解讀館：愛伴航 2</h1>
+          <p class="subtitle">打工仔睇得明的保險透明指南</p>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="切換選單">選單 ☰</button>
+    </div>
+    
+    <!-- Quick Search Area -->
+    <div class="search-bar-container">
+      <input type="text" id="searchInput" placeholder="🔍 搜尋疾病、條款、不保事項或關鍵字..." aria-label="搜尋保單內容">
+      <button id="clearSearch" class="clear-btn" style="display:none;">✕</button>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <!-- Quick Nav Menu (Collapsible on Mobile) -->
+  <nav class="quick-nav" id="quickNav">
+    <div class="nav-links">
+      <a href="#quick-summary" class="nav-link">⚡ 1分鐘睇明</a>
+      <a href="#basic-info" class="nav-link">📋 基本資料</a>
+      <a href="#coverage-overview" class="nav-link">❤️ 保障總覽</a>
+      <a href="#multiple-claims" class="nav-link">🔄 10X多重賠償</a>
+      <a href="#exclusions" class="nav-link">🚨 不保事項</a>
+      <a href="#premiums" class="nav-link">💰 保費與額外選項</a>
+      <a href="#checklist" class="nav-link">✅ 簽單前Checklist</a>
+    </div>
+  </nav>
+
+  <!-- Quick Filter Buttons -->
+  <div class="quick-menu-pills">
+    <button class="pill-btn" onclick="scrollToSection('premiums')">💰 睇保費</button>
+    <button class="pill-btn" onclick="scrollToSection('coverage-overview')">🏥 睇危疾保障</button>
+    <button class="pill-btn" onclick="scrollToSection('exclusions')">⚠️ 睇唔賠咩</button>
+    <button class="pill-btn" onclick="scrollToSection('devil-details')">🔎 睇魔鬼細節</button>
+  </div>
+
+  <main class="main-container">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-card">
+      <div class="hero-badge">AIA 友邦保險 | 分紅危疾人壽計劃</div>
+      <h2>「愛伴航」保險計劃2 /<br>「愛伴航 – 首護摯寶」保險計劃2</h2>
+      <p class="hero-desc">買保險唔係買得越多越好，而係處理自己承受唔起嘅風險。呢個網站幫你將幾十頁專業條款，翻譯成打工仔睇得明嘅人話。</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToSection('quick-summary')">一分鐘快速了解</button>
+        <button class="btn-secondary" onclick="expandAllAccordions()">📖 展開全部條款解讀</button>
+      </div>
+    </section>
+
+    <!-- 2. 一分鐘睇明 -->
+    <section id="quick-summary" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">⚡</span>
+        <h2>一分鐘睇明：呢份保單主要解決咩問題？</h2>
+      </div>
+      <div class="card-grid">
+        <div class="info-card highlight-card">
+          <h3>🎯 解決的風險類別</h3>
+          <ul>
+            <li><strong>重大疾病風險 (主要)：</strong> 提供一筆過現金賠償，應付龐大醫療費用或作生活費。</li>
+            <li><strong>收入中斷風險：</strong> 患病期間無法工作時，賠償金可填補收入缺口。</li>
+            <li><strong>長期護理需要：</strong> 針對嚴重腦退化及柏金遜症提供終身年金支援。</li>
+          </ul>
+        </div>
+        <div class="info-card warning-card">
+          <h3>⚠️ 呢份保單「解決唔到」嘅嘢</h3>
+          <ul>
+            <li><strong>日常小病門診/普通住院實報實銷：</strong> 本計劃為危疾一筆過預支賠償，非實報實銷醫療險（VHIS）。</li>
+            <li><strong>短期的保證高回報儲蓄：</strong> 此乃分紅保障型產品，退保價值主要受非保證分紅影響。</li>
+            <li><em>提醒：以下分析只反映這一份保單，並不代表你的整體保障。</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 保單基本資料 -->
+    <section id="basic-info" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">📋</span>
+        <h2>保單基本資料一覽</h2>
+      </div>
+      <div class="table-card-container">
+        <div class="info-row">
+          <div class="info-label">保險公司</div>
+          <div class="info-value">友邦保險（國際）有限公司 (AIA)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">產品名稱</div>
+          <div class="info-value">「愛伴航」保險計劃2 (OYS2) / 「愛伴航 – 首護摯寶」保險計劃2 (OYS2FG)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">保單類型</div>
+          <div class="info-value">分紅人壽及危疾保障計劃（提供保證現金價值及非保證終期分紅）</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">投保年齡</div>
+          <div class="info-value">
+            • OYS2：出生15日至65歲 (視乎繳費年期)<br>
+            • OYS2FG：18至45歲準媽媽 (懷孕期第22週或以上)
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">保障年期</div>
+          <div class="info-value">終身 (特定保障項目設有特定年期限制)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">保費繳付期</div>
+          <div class="info-value">10年 / 18年 / 25年</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">保單貨幣</div>
+          <div class="info-value">美元 (USD)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 我到底買到咩？保障總覽 -->
+    <section id="coverage-overview" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">❤️</span>
+        <h2>保障總覽：我到底買到咩？ (115種疾病保障)</h2>
+      </div>
+
+      <p class="section-intro">保單涵蓋 115 種疾病，包括 58 種危疾（57種嚴重+1種非嚴重）、44 種早期危疾及 13 種嚴重兒童疾病。</p>
+
+      <!-- Accordion 1: 嚴重危疾 -->
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>❤️ 1. 嚴重疾病 (57種) & 非嚴重疾病 (1種)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 如果不幸患上符合保單嚴格定義的指定嚴重疾病（如癌症、心臟病、中風等），保單會賠償原有保額的 100% 一筆過賠償。
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條款與細則：</h4>
+            <ul>
+              <li><strong>賠償比例：</strong> 原有保額之 100% (預支賠償)。</li>
+              <li><strong>重大疾病涵蓋：</strong> 癌症、心臟病、中風、亞爾茲默氏病/不可還原之器質性腦退化疾病、柏金遜症等 57 種嚴重疾病。</li>
+              <li><strong>等候期：</strong> 因疾病引致需符合保單等候期規定；如涉及多重索償，兩次癌症之間一般需相隔 3 年等候期；其他嚴重疾病一般需相隔 1 年等候期。</li>
+              <li><strong>生存期要求：</strong> 首次嚴重疾病賠償一般無生存期限制；但於「10X多重危疾賠償」下，受保人須於確診日起計生存超過 15 日。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 2: 早期危疾 -->
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🟡 2. 早期危疾 (44種)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 病情未到最嚴重階段（例如原位癌、微創冠狀動脈手術），先預支一部份賠償（通常20%）俾你提早治療。
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條款與細則：</h4>
+            <ul>
+              <li><strong>賠償額：</strong> 一般預支原有保額的 20%（受限於個人最高賠償限額）。</li>
+              <li><strong>原位癌特例：</strong> 原位癌按不同器官最多可索償 2 次。</li>
+              <li><strong>65歲雙倍早期危疾賠償：</strong> 若受保人於 65 歲或以上且保單已付清保費，確診早期危疾且保單從未支付過任何預支賠償，可獲額外「雙倍早期危疾賠償」（最高限額25,000美元，每保單限1次）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 3: 兒童保障 -->
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>👶 3. 兒童疾病 & 兒童成長保障 (OYS2FG 專屬)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 為未出世的 BB 或小朋友提供保障，涵蓋常見兒童疾病及罕見病，甚至連媽媽懷孕期併發症都有覆蓋。
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條款與細則：</h4>
+            <ul>
+              <li><strong>13種嚴重兒童疾病：</strong> 如自閉症、嚴重哮喘等（預支原有保額 20%）。</li>
+              <li><strong>兒童成長保障：</strong> 涵蓋天使綜合症、專注力不足/過度活躍症(ADHD)、妥瑞症（預支原有保額5%）及大理石骨病、嚴重腦癇症（預支原有保額20%）。保障至18歲。</li>
+              <li><strong>嚴重黃疸保障：</strong> 出生後30日內需連續至少5日接受光照治療，每日賠原有保額0.1%（最多7日，每日上限250美元）。</li>
+              <li><strong>臍帶血幹細胞移植保障：</strong> 18歲前因癌症需進行臍帶血幹細胞移植，額外賠原有保額10%（上限35,000美元）。</li>
+              <li><strong>唐氏綜合症豁免保費：</strong> 出生後確診且產前無創檢查為低風險，豁免基本保單未來定期保費。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 4: 深切治療 ICU -->
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🏥 4. 深切治療病房保障 (ICU)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 就算唔係患上 115 種指定危疾，只要因任何嚴重傷病（例如嚴重傳染病、意外）住進 ICU 達指定時數，都可以拎到賠償！
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條款與細則：</h4>
+            <ul>
+              <li><strong>級別一：</strong> 入住 ICU 連續 72 小時或以上，預支原有保額 20%（個人上限 50,000 美元；若在香港/澳門以外地區，降至 10%）。</li>
+              <li><strong>級別二：</strong> 入住 ICU 兼使用侵入性維生支持連續 120 小時或以上，並接受 VHIS「複雜」手術，預支原有保額 100%（扣除已付預支賠償）。</li>
+              <li><strong>限制：</strong> 各級別限賠 1 次，在中國內地留醫必須於 AIA 指定醫院進行。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 多重賠償 (10X) -->
+    <section id="multiple-claims" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">🔄</span>
+        <h2>10X 多重危疾賠償流程與條件</h2>
+      </div>
+      <p class="section-intro">當總預支賠償達原有保額 100% 後，保單不會完結，可繼續提供高達 10 次額外賠償，總賠償額最高可達原有保額的 1,100%！</p>
+      
+      <!-- Interactive Flow Chart Representation -->
+      <div class="flow-container">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>第 1 次嚴重疾病賠償</h4>
+            <p>賠償原有保額 100%。達到100%後，基本保單未來保費獲全數豁免！</p>
+          </div>
+        </div>
+        <div class="flow-arrow">↓ 進入等候期 (癌症3年 / 心臟病及中風1年)</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>10X 多重賠償階段 (保障至 85 歲)</h4>
+            <p>每次賠償原有保額 100%，最多 10 次額外賠償。要求：確診後須生存超過 15 日。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="terms-block mt-15">
+        <h4>🚨 疾病類別次數與限制：</h4>
+        <ul>
+          <li><strong>癌症 (Cancer)：</strong> 最多 6 次賠償（總賠償上限為原有保額 600%）。</li>
+          <li><strong>心臟病及中風：</strong> 合共最多 3 次賠償（心臟病最多2次，中風最多2次；心臟病/中風總賠償上限 300%）。每一次必須為全新確診事故。</li>
+          <li><strong>亞爾茲默氏病 / 柏金遜症：</strong> 最多 1 次賠償（上限 100%，且 MMSE 測驗須 ≤ 10 分）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 癌症特別選項 & 年金 -->
+    <section id="cancer-options" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">💊</span>
+        <h2>持續癌症現金選項 vs 腦退化終身年金</h2>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>💵 持續癌症現金選項 (每月5%)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 如果患癌需要長期抗癌，相隔1年等候期後，可以選擇唔等3年再拎一筆過賠償，改為每個月領取原有保額 5% 嘅現金收入，最長拎 100 個月！
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條件：</h4>
+            <ul>
+              <li><strong>條件：</strong> 須在 85 歲或以前，且正接受積極治療（末期癌症除外），每 6 個月需提交醫生證明。</li>
+              <li><strong>注意：</strong> 一旦選擇領取每月現金，10X 多重賠償將不再為任何癌症提供一筆過賠償。癌症總賠償（一筆過+現金）不得超過原有保額 600%。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🧠 腦退化疾病 / 柏金遜終身年金賠償 (每年6%)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="plain-talk">
+            💡 <strong>打工仔白話解說：</strong> 確診嚴重腦退化或柏金遜症賠完 100% 後，相隔 1 年，每年可以額外拎原有保額 6% 嘅年金，一直拎到身故！
+          </div>
+          <div class="terms-block">
+            <h4>📖 正式條件：</h4>
+            <ul>
+              <li><strong>條件：</strong> 85 歲前確診，需提交 MMSE 評分 ≤ 10 分證明，每年需遞交生存證明。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 不保事項 -->
+    <section id="exclusions" class="card-section highlight-section">
+      <div class="section-header">
+        <span class="section-icon">🚨</span>
+        <h2>最重要：咩情況可能唔賠？ (除外責任)</h2>
+      </div>
+      <p class="section-intro">買保險一定要睇清楚不保事項，避免日後產生索償糾紛。</p>
+
+      <div class="exclusion-list">
+        <div class="exclusion-card">
+          <div class="ex-title">🚨 1. 既往症 (投保前已存在的疾病)</div>
+          <div class="ex-plain">💡 投保前已經患有、出現症狀或已獲診斷的疾病，一般不獲保障。</div>
+          <div class="ex-terms">📖 未申報之既往症屬於主要除外責任。（註：若為保單發出時病徵未獲發現的先天性疾病，則獲本保單保障）。</div>
+        </div>
+
+        <div class="exclusion-card">
+          <div class="ex-title">🚨 2. 等候期 (Waiting Period) 限制</div>
+          <div class="ex-plain">💡 投保後指定時間內發病的疾病唔會賠。多重索償兩次嚴重疾病之間亦有 1 年至 3 年等候期。</div>
+          <div class="ex-terms">📖 如未過等候期確診，保險公司將不承擔賠償責任。</div>
+        </div>
+
+        <div class="exclusion-card">
+          <div class="ex-title">🚨 3. 自致傷害與違法行為</div>
+          <div class="ex-plain">💡 故意自殘、自殺、參與犯罪活動或非法行為引致的傷病不保。</div>
+          <div class="ex-terms">📖 條款明確列明故意自我傷害及違法行為屬於保單終止或不賠事由。</div>
+        </div>
+
+        <div class="exclusion-card">
+          <div class="ex-title">🚨 4. 戰爭與核輻射</div>
+          <div class="ex-plain">💡 因戰爭、叛亂、暴動或核子污染導致的健康問題不獲保障。</div>
+          <div class="ex-terms">📖 屬於標準人壽及危疾保單除外責任。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 醫學名詞簡單解釋 -->
+    <section id="medical-terms" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">💡</span>
+        <h2>醫學名詞：呢啲名詞即係咩？</h2>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🔬 TNM 分期系統 (癌症分期)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>T (Tumor 腫瘤)：</strong>代表原發腫瘤的大小及範圍。<br>
+          <strong>N (Node 淋巴結)：</strong>代表是否已擴散至附近淋巴結。<br>
+          <strong>M (Metastasis 遠端轉移)：</strong>代表是否已擴散至身體其他器官。</p>
+          <p class="disclaimer-text">⚠️ 實際是否符合賠償條件，仍以保單醫學定義及醫生/保險公司核實結果為準。</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🧠 MMSE (簡短智能測驗)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>認知障礙症（腦退化）的臨床評估工具，滿分為 30 分。本保單規定亞爾茲默氏病/腦退化索償需取得 <strong>10 分或以下</strong> (代表嚴重認知障礙)。</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" aria-expanded="false">
+          <span>🩺 特殊早期癌症分類條款確認</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul>
+            <li>早期甲狀腺腫瘤 (TNM T1N0M0 或以下)：屬早期危疾保障範圍。</li>
+            <li>早期前列腺腫瘤 (TNM T1a/T1b 或以下)：屬早期危疾保障範圍。</li>
+            <li>RAI 級別 III 以下早期慢性淋巴性白血病：屬早期危疾保障範圍。</li>
+            <li>原位癌 / 癌前病變：按早期危疾賠償（最多2次）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 保費與額外保費選項 -->
+    <section id="premiums" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">💰</span>
+        <h2>保費結構與額外保費選項 (市場首創)</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>保費繳付模式</h3>
+          <p>可選擇年繳、半年繳、季繳或月繳。保費率非保證，保險公司保留不時檢討及調整保費率的權利，但不會按受保人已屆年齡而逐年增加。</p>
+        </div>
+
+        <div class="info-card highlight-card">
+          <h3>🚨 額外保費選項（一定要睇清楚！）</h3>
+          <p><strong>選擇一：只繳付定期保費</strong><br>在保費繳付期內每年繳付固定定期保費。</p>
+          <p><strong>選擇二：同時繳付定期保費及額外保費</strong><br>於投保時一次性加繳一筆額外保費。好處係全期總保費較低，且首年起提供更高保證現金價值。</p>
+          <div class="warning-box mt-10">
+            🚨 <strong>市場首創重要提醒：</strong> 一旦選擇繳付額外保費方式，將<strong>不能取消或更改</strong>！另外，選擇此選項可在首5個保單年度享有「額外保費保障」（若發生索償，可按比例退還高達100%額外保費）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 保證 vs 非保證利益 -->
+    <section id="guaranteed-vs-non" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">⚖️</span>
+        <h2>保證利益 vs 非保證利益</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="guaranteed-card">
+          <h3>🟢 保證部分 (Guaranteed)</h3>
+          <ul>
+            <li><strong>保證身故賠償 / 疾病賠償：</strong> 符合條款即按保額 100% 賠償。</li>
+            <li><strong>保證現金價值：</strong> 退保時必可取回的法定最低金額。</li>
+          </ul>
+        </div>
+
+        <div class="non-guaranteed-card">
+          <h3>🔵 非保證部分 (Non-Guaranteed)</h3>
+          <ul>
+            <li><strong>終期分紅 (Terminal Dividend)：</strong> 保單生效滿 5 年後每年公佈。金額受投資回報、理賠經驗等影響，可升可跌。</li>
+            <li>⚠️ <em>非保證利益不等於一定可以取得，退保或索償時派發的實際金額可能為零。禁止視為「保證高回報」或「穩賺」。</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 魔鬼細節 -->
+    <section id="devil-details" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">🔎</span>
+        <h2>魔鬼細節：最容易誤會的地方</h2>
+      </div>
+
+      <ul class="checklist-group">
+        <li><strong>「多重賠償」唔代表可以無限連續索償：</strong> 每次賠償之間有 strict 等候期（癌症3年，其他1年），而且受保人必須於確診後生存至少 15 日。</li>
+        <li><strong>早期危疾 vs 嚴重危疾：</strong> 早期危疾（如原位癌）只係預支 20% 保額，賠完之後總保額會相應減少，未來保費亦會按比例減少。</li>
+        <li><strong>前列腺癌特別限制：</strong> 年屆 70 歲或之後如因相同前列腺癌再次索償，必須證明期間曾接受手術/電療/化療等積極治療（不包括單純激素治療）。</li>
+        <li><strong>AIA Vitality 健康程式：</strong> 首年提供額外 10% 保障，但需繳付會員年費並保持運動累積積分方可維持。</li>
+      </ul>
+    </section>
+
+    <!-- 12. 簽單前 Checklist -->
+    <section id="checklist" class="card-section">
+      <div class="section-header">
+        <span class="section-icon">✅</span>
+        <h2>簽單之前，問自己 10 條問題</h2>
+      </div>
+
+      <div class="checklist-container">
+        <label class="check-item"><input type="checkbox"> <span>1. 我知道自己每年要付幾多保費，以及繳費年期（10/18/25年）。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>2. 我知道這是一份分紅危疾保單，非實報實銷醫療險。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>3. 我清楚早期危疾（賠20%）與嚴重危疾（賠100%）的分別。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>4. 我明白「非保證終期分紅」金額可升可跌，並非保證回報。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>5. 我知道多重賠償有 1 年至 3 年的等候期及生存 15 日的要求。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>6. 如果選擇了「額外保費選項」，我知道一經選擇不可取消或更改。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>7. 我知道投保前已有的疾病（既往症）一般不獲賠償。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>8. 我明白中途退保可能會損失大部分已繳保費。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>9. 我清楚這份保單解決了我的重病風險，但未解決日常小病門診費用。</span></label>
+        <label class="check-item"><input type="checkbox"> <span>10. 我已有足夠時間閱讀官方正式條款，沒有疑問。</span></label>
+      </div>
+      <p class="checklist-tip">💡 如果有任何一題答唔到，建議先唔好急住決定，問清楚專業顧問！</p>
+    </section>
+
+    <!-- 13. 資料來源與免責聲明 -->
+    <footer class="disclaimer-footer">
+      <h3>📚 資料來源與合規免責聲明</h3>
+      <p><strong>文件名稱：</strong> AIA「愛伴航」保險計劃2 /「愛伴航 – 首護摯寶」保險計劃2 產品簡介</p>
+      <p><strong>文件版本/日期：</strong> 截至 2025 年 7 月 23 日版本 (OnYourSideInsurancePlan2_tc.pdf)</p>
+      <p><strong>整理日期：</strong> 2026 年 8 月</p>
+      <hr>
+      <p>⚠️ <strong>免責聲明：</strong> 本網頁內容為根據上載之官方產品簡介文件作出的資訊整理及白話解說，旨為提升客戶對保險條款之透明度與理解，並非保險合約本身。本網站不保證任何索償結果或投資回報。如本頁內容與友邦保險（AIA）正式保單條款有任何差異，應以正式保單條款及保險公司最終核保結果為準。</p>
+    </footer>
+
+  </main>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="back-to-top" aria-label="返回頂部">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
